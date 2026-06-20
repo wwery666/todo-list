@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Мой список дел</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: white;
+            font-family: Arial;
+            padding:40px;
+        }
+        h1 {
+            color: 40px;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            margin-right: 10px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            background-color: #e94560;
+            color: white;
+            cursor: pointer;
+        }
+        li {
+            font-size: 10px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Список дел</h1>
+    <input id="поле" placeholder="Введи задачу">
+    <button onclick="добавить()">Добавить</button>
+    <button onclick="очистить()">очистить все</button>
+    <ul id="список"></ul>
+
+    <script>
+        function добавить() {
+            let текст = document.getElementById("поле").value
+            document.getElementById("список").innerHTML += "<li>" + текст + "</li>"
+            document.getElemntById("поле").value = ""
+        }
+        function очистить() {
+            document.getElementById("список").innerHTML = ""
+        }
+    </script>
+</body>
+</html>
